@@ -43,80 +43,80 @@
         }
     }
 
-[TestClass]
-public class UnitTest1
-{
-
-    //Initialization you code
-
-    static A A2 = BusinessBind<A>.Create();
-    static System.Collections.Generic.IReadOnlyDictionary<string, BusinessCommand> Cmd = A2.Command[BusinessBind.DefaultCommandGroup];
-
-    [TestMethod]
-    public void TestParameterA_01()
+    [TestClass]
+    public class UnitTest1
     {
-        var result = A2.TestParameterA_01(new Register { account = "aaa" });
-        var result2 = Cmd["TestParameterA_01"].Call(new Register { account = "aaa" });
 
-        Assert.IsTrue(1 > result.State);
-        Assert.IsTrue(System.Object.Equals(result.Message, "argument \"account\" size verification failed"));
-        Assert.IsTrue(System.Object.Equals(result.State, result2.State));
-        Assert.IsTrue(System.Object.Equals(result.Message, result2.Message));
-        Assert.IsTrue(System.Object.Equals(result.Data, result2.Data));
+        //Initialization you code
+
+        static A A2 = BusinessBind<A>.Create();
+        static System.Collections.Generic.IReadOnlyDictionary<string, BusinessCommand> Cmd = A2.Command[BusinessBind.DefaultCommandGroup];
+
+        [TestMethod]
+        public void TestParameterA_01()
+        {
+            var result = A2.TestParameterA_01(new Register { account = "aaa" });
+            var result2 = Cmd["TestParameterA_01"].Call(new Register { account = "aaa" });
+
+            Assert.IsTrue(1 > result.State);
+            Assert.IsTrue(System.Object.Equals(result.Message, "argument \"account\" size verification failed"));
+            Assert.IsTrue(System.Object.Equals(result.State, result2.State));
+            Assert.IsTrue(System.Object.Equals(result.Message, result2.Message));
+            Assert.IsTrue(System.Object.Equals(result.Data, result2.Data));
+        }
+
+        [TestMethod]
+        public void TestParameterA_02()
+        {
+            var result = A2.TestParameterA_01(new Register { account = "aaaa" });
+            var result2 = Cmd["TestParameterA_01"].Call(new Register { account = "aaaa" });
+
+            Assert.IsTrue(1 > result.State);
+            Assert.IsTrue(System.Object.Equals(result.Message, "\" char account\" verification failed"));
+            Assert.IsTrue(System.Object.Equals(result.State, result2.State));
+            Assert.IsTrue(System.Object.Equals(result.Message, result2.Message));
+            Assert.IsTrue(System.Object.Equals(result.Data, result2.Data));
+        }
+
+        [TestMethod]
+        public void TestParameterA_03()
+        {
+            var result = A2.TestParameterA_01(new Register { account = "1111", Password = 1111 });
+            var result2 = Cmd["TestParameterA_01"].Call(new Register { account = "1111", Password = 1111 });
+
+            Assert.IsTrue(0 < result.State);
+            Assert.IsTrue(System.Object.Equals(result.Data, new { account = "1111", Password = 1111 }));
+            Assert.IsTrue(System.Object.Equals(result.Message, null));
+            Assert.IsTrue(System.Object.Equals(result.State, result2.State));
+            Assert.IsTrue(System.Object.Equals(result.Message, result2.Message));
+            Assert.IsTrue(System.Object.Equals(result.Data, result2.Data));
+        }
+
+        [TestMethod]
+        public void TestParameterA_04()
+        {
+            var result = A2.TestParameterA_02(new Register { account = "1111", Password = 1111 }, 6);
+            var result2 = Cmd["TestParameterA_02"].Call(new Register { account = "1111", Password = 1111 }, 6);
+
+            Assert.IsTrue(0 < result.State);
+            Assert.IsTrue(System.Object.Equals(result.Data, new { account = "1111", Password = 1111, password = 6 }));
+            Assert.IsTrue(System.Object.Equals(result.Message, null));
+            Assert.IsTrue(System.Object.Equals(result.State, result2.State));
+            Assert.IsTrue(System.Object.Equals(result.Message, result2.Message));
+            Assert.IsTrue(System.Object.Equals(result.Data, result2.Data));
+        }
+
+        [TestMethod]
+        public void TestParameterA_05()
+        {
+            var result = A2.TestParameterA_02(new Register { account = "1111", Password = 1111 }, 666);
+            var result2 = Cmd["TestParameterA_02"].Call(new Register { account = "1111", Password = 1111 }, 666);
+
+            Assert.IsTrue(1 > result.State);
+            Assert.IsTrue(System.Object.Equals(result.Data, null));
+            Assert.IsTrue(System.Object.Equals(result.Message, "password size verification failed"));
+            Assert.IsTrue(System.Object.Equals(result.State, result2.State));
+            Assert.IsTrue(System.Object.Equals(result.Message, result2.Message));
+            Assert.IsTrue(System.Object.Equals(result.Data, result2.Data));
+        }
     }
-
-    [TestMethod]
-    public void TestParameterA_02()
-    {
-        var result = A2.TestParameterA_01(new Register { account = "aaaa" });
-        var result2 = Cmd["TestParameterA_01"].Call(new Register { account = "aaaa" });
-
-        Assert.IsTrue(1 > result.State);
-        Assert.IsTrue(System.Object.Equals(result.Message, "\" char account\" verification failed"));
-        Assert.IsTrue(System.Object.Equals(result.State, result2.State));
-        Assert.IsTrue(System.Object.Equals(result.Message, result2.Message));
-        Assert.IsTrue(System.Object.Equals(result.Data, result2.Data));
-    }
-
-    [TestMethod]
-    public void TestParameterA_03()
-    {
-        var result = A2.TestParameterA_01(new Register { account = "1111", Password = 1111 });
-        var result2 = Cmd["TestParameterA_01"].Call(new Register { account = "1111", Password = 1111 });
-
-        Assert.IsTrue(0 < result.State);
-        Assert.IsTrue(System.Object.Equals(result.Data, new { account = "1111", Password = 1111 }));
-        Assert.IsTrue(System.Object.Equals(result.Message, null));
-        Assert.IsTrue(System.Object.Equals(result.State, result2.State));
-        Assert.IsTrue(System.Object.Equals(result.Message, result2.Message));
-        Assert.IsTrue(System.Object.Equals(result.Data, result2.Data));
-    }
-
-    [TestMethod]
-    public void TestParameterA_04()
-    {
-        var result = A2.TestParameterA_02(new Register { account = "1111", Password = 1111 }, 6);
-        var result2 = Cmd["TestParameterA_02"].Call(new Register { account = "1111", Password = 1111 }, 6);
-
-        Assert.IsTrue(0 < result.State);
-        Assert.IsTrue(System.Object.Equals(result.Data, new { account = "1111", Password = 1111, password = 6 }));
-        Assert.IsTrue(System.Object.Equals(result.Message, null));
-        Assert.IsTrue(System.Object.Equals(result.State, result2.State));
-        Assert.IsTrue(System.Object.Equals(result.Message, result2.Message));
-        Assert.IsTrue(System.Object.Equals(result.Data, result2.Data));
-    }
-
-    [TestMethod]
-    public void TestParameterA_05()
-    {
-        var result = A2.TestParameterA_02(new Register { account = "1111", Password = 1111 }, 666);
-        var result2 = Cmd["TestParameterA_02"].Call(new Register { account = "1111", Password = 1111 }, 666);
-
-        Assert.IsTrue(1 > result.State);
-        Assert.IsTrue(System.Object.Equals(result.Data, null));
-        Assert.IsTrue(System.Object.Equals(result.Message, "password size verification failed"));
-        Assert.IsTrue(System.Object.Equals(result.State, result2.State));
-        Assert.IsTrue(System.Object.Equals(result.Message, result2.Message));
-        Assert.IsTrue(System.Object.Equals(result.Data, result2.Data));
-    }
-}
