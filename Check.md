@@ -1,47 +1,47 @@
-public struct Register
-{
-    [Check(1)]
-    [Size(12, "argument \"account\" size verification failed", Min = 4, Max = "8", TrimChar = true)]
-    [CheckChar(-13, "\" char account\" verification failed", Mode = CheckCharAttribute.CheckCharMode.Number)]
-    public string account;
-
-    public int Password { get; set; }
-}
-
-public class CheckAttribute : ArgumentAttribute
-{
-    public CheckAttribute(int code = -800, string message = null)
-        : base(code, message) { }
-
-    public override IResult Proces(dynamic value, System.Type type, string method, string member, dynamic business)
+    public struct Register
     {
-        if (System.Object.Equals(null, value))
+        [Check(1)]
+        [Size(12, "argument \"account\" size verification failed", Min = 4, Max = "8", TrimChar = true)]
+        [CheckChar(-13, "\" char account\" verification failed", Mode = CheckCharAttribute.CheckCharMode.Number)]
+        public string account;
+
+        public int Password { get; set; }
+    }
+
+    public class CheckAttribute : ArgumentAttribute
+    {
+        public CheckAttribute(int code = -800, string message = null)
+            : base(code, message) { }
+
+        public override IResult Proces(dynamic value, System.Type type, string method, string member, dynamic business)
         {
-            //Return error message
-            return ResultFactory.Create(Code, Message ?? string.Format("argument \"{0}\" can not null.", member));
+            if (System.Object.Equals(null, value))
+            {
+                //Return error message
+                return ResultFactory.Create(Code, Message ?? string.Format("argument \"{0}\" can not null.", member));
+            }
+
+            //Return pass or data
+            return ResultFactory.Create();
+        }
+    }
+
+    public class A : IBusiness
+    {
+        public Action<BusinessLog> WriteLogAsync { get; set; }
+        public System.Collections.Generic.IReadOnlyDictionary<string, System.Collections.Generic.IReadOnlyDictionary<string, BusinessCommand>> Command { get; set; }
+        public Type ResultType { get; set; }
+
+        public virtual IResult TestParameterA_01(Register ags)
+        {
+            return this.ResultCreate(new { ags.account, ags.Password });
         }
 
-        //Return pass or data
-        return ResultFactory.Create();
+        public virtual IResult TestParameterA_02(Register ags, [Size(12, "password size verification failed", Min = 4, Max = "8")]int password)
+        {
+            return this.ResultCreate(new { ags.account, ags.Password, password });
+        }
     }
-}
-
-public class A : IBusiness
-{
-    public Action<BusinessLog> WriteLogAsync { get; set; }
-    public System.Collections.Generic.IReadOnlyDictionary<string, System.Collections.Generic.IReadOnlyDictionary<string, BusinessCommand>> Command { get; set; }
-    public Type ResultType { get; set; }
-
-    public virtual IResult TestParameterA_01(Register ags)
-    {
-        return this.ResultCreate(new { ags.account, ags.Password });
-    }
-
-    public virtual IResult TestParameterA_02(Register ags, [Size(12, "password size verification failed", Min = 4, Max = "8")]int password)
-    {
-        return this.ResultCreate(new { ags.account, ags.Password, password });
-    }
-}
 
 [TestClass]
 public class UnitTest1
