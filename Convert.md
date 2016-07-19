@@ -1,8 +1,8 @@
-public struct Register
-{
-    [Size(12, "argument \"account\" size verification failed", Min = 4, Max = "8", TrimChar = true)]
-    [CheckChar(-13, "\" char account\" verification failed", Mode = CheckCharAttribute.CheckCharMode.Number)]
-    public string account;
+_public struct Register_
+_{_
+    _[Size(12, "argument \"account\" size verification failed", Min = 4, Max = "8", TrimChar = true)]_
+    _[CheckChar(-13, "\" char account\" verification failed", Mode = CheckCharAttribute.CheckCharMode.Number)]_
+    _public string account;_
 
-    public int Password { get; set; }
-}
+    _public int Password { get; set; }_
+_}_
