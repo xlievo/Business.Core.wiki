@@ -38,7 +38,7 @@
             };
         }
 
-        public Action<BusinessLog> WriteLogAsync { get; set; }
+        public Action<Log> WriteLogAsync { get; set; }
         public System.Collections.Generic.IReadOnlyDictionary<string, System.Collections.Generic.IReadOnlyDictionary<string, Command>> Command { get; set; }
         public Type ResultType { get; set; }
 
