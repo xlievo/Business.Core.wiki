@@ -39,8 +39,8 @@
             };
         }
 
-        public Action<BusinessLog> WriteLogAsync { get; set; }
-        public System.Collections.Generic.IReadOnlyDictionary<string, System.Collections.Generic.IReadOnlyDictionary<string, BusinessCommand>> Command { get; set; }
+        public Action<Log> WriteLogAsync { get; set; }
+        public System.Collections.Generic.IReadOnlyDictionary<string, System.Collections.Generic.IReadOnlyDictionary<string, Command>> Command { get; set; }
         public Type ResultType { get; set; }
 
         public virtual IResult TestParameterB_01([Convert(99)]Arg<Register> ags)
@@ -60,8 +60,8 @@
 
         //Initialization you code
 
-        static A A2 = BusinessBind<A>.Create();
-        static System.Collections.Generic.IReadOnlyDictionary<string, BusinessCommand> Cmd = A2.Command[BusinessBind.DefaultCommandGroup];
+        static A A2 = Bind<A>.Create();
+        static System.Collections.Generic.IReadOnlyDictionary<string, Command> Cmd = A2.Command[Bind.DefaultCommandGroup];
 
         [TestMethod]
         public void TestParameterB_01()
