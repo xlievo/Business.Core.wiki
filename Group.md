@@ -34,3 +34,12 @@ public virtual IResult MethodA (int? ags)
 {
 }
 ```
+
+ 如以下为不同分组调用不同处理特性，以 Group 来对应。注意：参数必须声明为 Arg<自定义结构/类> 泛型。请参见 Arg<?>
+```	c#
+[Command("A2", Group = "Http")]
+[Command("A1", Group = "Socket")]
+public virtual IResult MethodA ([JsonArg(Group = "Http")][ProtoBufArg(Group = "Socket")]Arg<Register> ags)
+{
+}
+```
