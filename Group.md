@@ -1,14 +1,14 @@
 ## 分组规则
 
+##### 设计愿想：所有 Group 均可配置到命令方法的参数特性中，达到不同分组使用不同特性处理参数的效果。这样，同一方法可以有不同入口，处理也不同，比如同一方法可以给 http 和 socket 通信,只是参数解析不同，甚至可以直接调用，因为 Business.Core 天然和通信层无关。
 ##### 关键字：Group 为方法之上所创建的分组，OnlyName 指某个分组里某个方法的唯一名称。
-##### 所有 Group 均可配置到命令方法的参数特性中，达到不同分组使用不同参数特性处理的效果。
 
 1. 默认命令组 “Default” 为自动创建，也可根据需求创建不同命令分组和修改默认分组下的命令名称。
    相同 Group 分组下 OnlyName 保持唯一性。
 2. 如 Group 未指定则为默认值 “Default”。
 3. 如 OnlyName 未指定则为声明方法的名称。
 
-如以下3个声明实际都为 “Default” 组 “MethodA”，也只会存在一个。
+ 如以下3个声明实际都为 “Default” 组 “MethodA”，也只会存在一个。
 ```	c#
 [Command("MethodA", Group = "Default")]
 [Command(Group = "Default")]
@@ -18,7 +18,7 @@ public virtual IResult MethodA (int? ags)
 }
 ```
 
-如修改默认分组 “Default” 下的命令名称为 "MethodB"。
+ 如修改默认分组 “Default” 下的命令名称为 "MethodB"。
 ```	c#
 [Command("MethodB")]
 public virtual IResult MethodA (int? ags)
@@ -26,7 +26,7 @@ public virtual IResult MethodA (int? ags)
 }
 ```
 
-如新建一个分组 "Socket"，并且命令名称为 "A1"。
+ 如新建一个分组 "Socket"，并且命令名称为 "A1"。
 ```	c#
 [Command("A1", Group = "Socket")]
 public virtual IResult MethodA (int? ags)
