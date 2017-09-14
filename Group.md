@@ -9,7 +9,7 @@ Group 可对应至命令方法的参数特性中，达到不同分组使用不�
 2. 如 Group 未指定则为默认值 “Default”。
 3. 如 OnlyName 未指定则为声明方法的名称。
 
- 如以下3个声明实际都为 “Default” 组 “MethodA”，也只会存在一个。
+ 以下3个声明实际都为 “Default” 组 “MethodA”，也只存在一个，具有唯一性。
 ```	c#
 [Command("MethodA", Group = "Default")]
 [Command(Group = "Default")]
@@ -19,7 +19,7 @@ public virtual IResult MethodA (int? ags)
 }
 ```
 
- 如修改默认分组 “Default” 下的命令名称为 "MethodB"。
+ 修改默认分组 “Default” 下的命令名称为 "MethodB"。
 ```	c#
 [Command("MethodB")]
 public virtual IResult MethodA (int? ags)
@@ -27,7 +27,7 @@ public virtual IResult MethodA (int? ags)
 }
 ```
 
- 如新建一个分组 "Socket"，并且命令名称为 "A1"。
+ 新建一个分组 "Socket"，并且命令名称为 "A1"。
 ```	c#
 [Command("A1", Group = "Socket")]
 public virtual IResult MethodA (int? ags)
@@ -35,11 +35,20 @@ public virtual IResult MethodA (int? ags)
 }
 ```
 
- 如以下为不同分组对应不同处理特性，以 Group 来对应。注意：参数必须声明为 Arg<自定义结构/类> 泛型。请参见 Arg<?>
+ 以下为不同分组对应不同处理特性，以 Group 来对应。注意：参数必须声明为 Arg<自定义结构/类> 泛型。请参见 Arg<?>
 ```	c#
 [Command("A2", Group = "Http")]
 [Command("A1", Group = "Socket")]
 public virtual IResult MethodA ([JsonArg(Group = "Http")][ProtoBufArg(Group = "Socket")]Arg<Register> ags)
+{
+}
+```
+
+ 以下为不同分组对应不同处理特性，以 Group 来对应。如 AAA 特性没有指定分组则默认对应所有分组。
+```	c#
+[Command("A2", Group = "Http")]
+[Command("A1", Group = "Socket")]
+public virtual IResult MethodA ([JsonArg(Group = "Http")][ProtoBufArg(Group = "Socket")][AAA]Arg<Register> ags)
 {
 }
 ```
