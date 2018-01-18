@@ -1,1 +1,2 @@
-文档待完善！
+public static BusinessMember Member = Business.Bind.Create<BusinessMember>();
+public static IReadOnlyDictionary<string, Command> Cmd = Member.Command[Bind.CommandGroupDefault];
