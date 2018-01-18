@@ -70,10 +70,6 @@
             var result2 = Cmd["TestParameterB_01"].Call(new Register { account = "aaa" });
 
             Assert.IsTrue(1 > result.State);
-            Assert.IsTrue(System.Object.Equals(result.Message, "argument \"account\" size verification failed"));
-            Assert.IsTrue(System.Object.Equals(result.State, result2.State));
-            Assert.IsTrue(System.Object.Equals(result.Message, result2.Message));
-            Assert.IsTrue(System.Object.Equals(result.Data, result2.Data));
         }
 
         [TestMethod]
@@ -83,10 +79,5 @@
             var result2 = Cmd["TestParameterB_02"].Call(new Register { account = "1111" }, 666);
 
             Assert.IsTrue(1 > result.State);
-            Assert.IsTrue(System.Object.Equals(result.Data, null));
-            Assert.IsTrue(System.Object.Equals(result.Message, "password size verification failed"));
-            Assert.IsTrue(System.Object.Equals(result.State, result2.State));
-            Assert.IsTrue(System.Object.Equals(result.Message, result2.Message));
-            Assert.IsTrue(System.Object.Equals(result.Data, result2.Data));
         }
     }
