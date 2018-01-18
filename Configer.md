@@ -1,1 +1,1 @@
-文档待完善！
+Welcome to the Business.Core wiki!
